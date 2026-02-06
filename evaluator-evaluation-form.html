@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluate Submission - UniGuild</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { ug: { primary: '#6366F1', secondary: '#06B6D4', accent: '#10B981', base: '#F1F5F9' } } } } }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #475569;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        /* Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #10B981;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 2px;
+        }
+
+        input[type=range]:focus::-webkit-slider-runnable-track {
+            background: #A7F3D0;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden bg-slate-50">
+
+    <aside class="w-[280px] sidebar-glass flex flex-col h-full z-20 hidden md:flex">
+        <div class="p-6">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-ug-accent to-emerald-600 rounded-lg flex items-center justify-center text-white">
+                    <i class="fa-solid fa-rocket text-sm"></i></div>
+                <span class="text-xl font-bold text-slate-800">UniGuild</span>
+            </a>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase px-4 mb-2">Evaluator Portal</div>
+            <a href="evaluator-dashboard.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-clipboard-check w-5"></i><span>Overview</span></a>
+            <a href="evaluator-assigned-events.html"
+                class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-tasks w-5"></i><span>Assigned Events</span></a>
+            <a href="evaluator-history.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-clock-rotate-left w-5"></i><span>History</span></a>
+            <a href="evaluator-settings.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="p-4 border-t border-slate-200">
+            <a href="login.html"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-colors font-medium"><i
+                    class="fa-solid fa-arrow-right-from-bracket w-5"></i><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <header
+            class="h-16 glass z-10 flex items-center justify-between px-6 sticky top-0 md:mx-6 md:mt-4 md:rounded-2xl shadow-sm">
+            <button class="md:hidden text-slate-600"><i class="fa-solid fa-bars"></i></button>
+            <div
+                class="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-1.5 w-96 border border-slate-200 focus-within:border-ug-accent transition-all">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-sm"></i>
+                <input type="text" placeholder="Search..."
+                    class="bg-transparent border-none outline-none text-sm w-full text-slate-600">
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i
+                        class="fa-solid fa-bell"></i></button>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button class="flex items-center space-x-2 text-slate-700 font-semibold"><img
+                        src="https://i.pravatar.cc/100?img=60" class="w-8 h-8 rounded-full"><span>Prof.
+                        Turing</span></button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <div class="max-w-6xl mx-auto space-y-6">
+
+                <div class="flex items-center gap-4 mb-2">
+                    <a href="evaluator-assigned-events.html" class="text-slate-400 hover:text-ug-accent"><i
+                            class="fa-solid fa-arrow-left"></i> Back</a>
+                    <h1 class="text-2xl font-bold text-slate-800">Reviewing Submission: Team Alpha</h1>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+
+                    <!-- Left: Submission Details -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <div class="glass p-6 rounded-2xl">
+                            <h3 class="font-bold text-slate-800 mb-4">Project: AI-Powered Recycling Bin</h3>
+                            <p class="text-sm text-slate-600 mb-4">An IoT device that uses computer vision to categorize
+                                waste automatically.</p>
+
+                            <div class="space-y-3">
+                                <button
+                                    class="w-full flex items-center justify-between p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                    <span class="text-sm font-bold text-slate-700"><i
+                                            class="fa-brands fa-github mr-2"></i> Source Code</span>
+                                    <i class="fa-solid fa-external-link-alt text-xs text-slate-400"></i>
+                                </button>
+                                <button
+                                    class="w-full flex items-center justify-between p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                    <span class="text-sm font-bold text-slate-700"><i
+                                            class="fa-solid fa-file-pdf mr-2"></i> Documentation</span>
+                                    <i class="fa-solid fa-download text-xs text-slate-400"></i>
+                                </button>
+                                <button
+                                    class="w-full flex items-center justify-between p-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                                    <span class="text-sm font-bold text-slate-700"><i
+                                            class="fa-solid fa-video mr-2"></i> Demo Video</span>
+                                    <i class="fa-solid fa-play-circle text-xs text-slate-400"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl">
+                            <h3 class="font-bold text-slate-800 mb-2">Team Members</h3>
+                            <div class="flex -space-x-2 overflow-hidden mb-2">
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white"
+                                    src="https://i.pravatar.cc/100?img=12" alt="" />
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white"
+                                    src="https://i.pravatar.cc/100?img=15" alt="" />
+                                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white"
+                                    src="https://i.pravatar.cc/100?img=33" alt="" />
+                            </div>
+                            <p class="text-xs text-slate-500">Innovation Lab Guild</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Scoring Form -->
+                    <div class="lg:col-span-2 glass p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-slate-800">Scoring Rubric</h2>
+                            <div class="text-right">
+                                <span class="block text-xs text-slate-400 uppercase font-bold">Total Score</span>
+                                <span class="text-2xl font-bold text-ug-accent">25/30</span>
+                            </div>
+                        </div>
+
+                        <form class="space-y-8">
+
+                            <!-- Criterion 1 -->
+                            <div class="border-b border-slate-100 pb-6">
+                                <div class="flex justify-between mb-2">
+                                    <label class="font-bold text-slate-700">Innovation & Originality</label>
+                                    <span class="font-bold text-ug-accent" id="score1">8/10</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="8" class="w-full mb-2"
+                                    oninput="document.getElementById('score1').innerText = this.value + '/10'">
+                                <p class="text-xs text-slate-500">Does the project solve a problem in a new or unique
+                                    way?</p>
+                            </div>
+
+                            <!-- Criterion 2 -->
+                            <div class="border-b border-slate-100 pb-6">
+                                <div class="flex justify-between mb-2">
+                                    <label class="font-bold text-slate-700">Technical Complexity</label>
+                                    <span class="font-bold text-ug-accent" id="score2">9/10</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="9" class="w-full mb-2"
+                                    oninput="document.getElementById('score2').innerText = this.value + '/10'">
+                                <p class="text-xs text-slate-500">Quality of code, architecture, and use of advanced
+                                    technologies.</p>
+                            </div>
+
+                            <!-- Criterion 3 -->
+                            <div class="border-b border-slate-100 pb-6">
+                                <div class="flex justify-between mb-2">
+                                    <label class="font-bold text-slate-700">UI/UX Design</label>
+                                    <span class="font-bold text-ug-accent" id="score3">8/10</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="8" class="w-full mb-2"
+                                    oninput="document.getElementById('score3').innerText = this.value + '/10'">
+                                <p class="text-xs text-slate-500">Is the solution user-friendly and aesthetically
+                                    pleasing?</p>
+                            </div>
+
+                            <!-- Comments -->
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-2">Final Comments</label>
+                                <textarea rows="4"
+                                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-ug-accent focus:ring-2 focus:ring-emerald-100 transition-all"
+                                    placeholder="Enter constructive feedback for the team..."></textarea>
+                            </div>
+
+                            <div class="flex justify-end gap-4 pt-4">
+                                <button type="button"
+                                    class="px-6 py-2 border border-slate-200 text-slate-600 font-bold rounded-xl hover:bg-slate-50">Save
+                                    Draft</button>
+                                <button type="button"
+                                    class="px-8 py-2 bg-ug-accent text-white font-bold rounded-xl shadow-lg hover:bg-emerald-600 hover:-translate-y-0.5 transition-all">Submit
+                                    Evaluation</button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="h-10"></div>
+        </div>
+    </main>
+</body>
+
+</html>

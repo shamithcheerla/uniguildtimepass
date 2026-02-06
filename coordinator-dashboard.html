@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinator War Room - UniGuild</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { ug: { primary: '#6366F1', secondary: '#06B6D4', accent: '#10B981', base: '#F1F5F9' } } } } }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #475569;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, #06B6D4 0%, #22D3EE 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+        }
+
+        .live-indicator {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden bg-slate-50">
+
+    <!-- Sidebar (Coordinator Variant - Cyan Theme) -->
+    <aside class="w-[280px] sidebar-glass flex flex-col h-full z-20 hidden md:flex">
+        <div class="p-6">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-ug-secondary to-blue-500 rounded-lg flex items-center justify-center text-white">
+                    <i class="fa-solid fa-rocket text-sm"></i></div>
+                <span class="text-xl font-bold text-slate-800">UniGuild</span>
+            </a>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase px-4 mb-2">Coordinator Command</div>
+            <a href="coordinator-dashboard.html"
+                class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-gauge-high w-5"></i><span>War Room</span></a>
+            <a href="coordinator-event-hub.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-calendar-days w-5"></i><span>Event Hub</span></a>
+            <a href="coordinator-create-event.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-plus-circle w-5"></i><span>Create Event</span></a>
+            <a href="coordinator-students.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-users w-5"></i><span>Students</span></a>
+            <a href="coordinator-evaluators.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-user-tie w-5"></i><span>Evaluators</span></a>
+            <a href="coordinator-analytics.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-chart-pie w-5"></i><span>Analytics</span></a>
+            <a href="coordinator-settings.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="p-4 border-t border-slate-200">
+            <a href="login.html"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-colors font-medium"><i
+                    class="fa-solid fa-arrow-right-from-bracket w-5"></i><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <header
+            class="h-16 glass z-10 flex items-center justify-between px-6 sticky top-0 md:mx-6 md:mt-4 md:rounded-2xl shadow-sm">
+            <button class="md:hidden text-slate-600"><i class="fa-solid fa-bars"></i></button>
+            <div
+                class="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-1.5 w-96 border border-slate-200 focus-within:border-ug-secondary transition-all">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-sm"></i>
+                <input type="text" placeholder="Search participants, events..."
+                    class="bg-transparent border-none outline-none text-sm w-full text-slate-600">
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i
+                        class="fa-solid fa-bell"></i></button>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button class="flex items-center space-x-2 text-slate-700 font-semibold"><img
+                        src="https://i.pravatar.cc/100?img=5" class="w-8 h-8 rounded-full"><span>Dr.
+                        Cole</span></button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <div class="flex justify-between items-end">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 live-indicator"></span>
+                            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wide">Live
+                                Dashboard</span>
+                        </div>
+                        <h1 class="text-2xl font-bold text-slate-800">War Room</h1>
+                    </div>
+                    <button
+                        class="px-4 py-2 bg-ug-secondary text-white rounded-xl shadow-lg hover:bg-cyan-600 transition-colors font-bold text-sm">
+                        <i class="fa-solid fa-plus mr-2"></i> New Event
+                    </button>
+                </div>
+
+                <!-- Live Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="glass p-5 rounded-2xl border-b-4 border-ug-secondary">
+                        <p class="text-slate-500 text-xs font-bold uppercase mb-1">Active Participants</p>
+                        <h3 class="text-3xl font-bold text-slate-800">1,248</h3>
+                        <p class="text-xs text-emerald-500 mt-2 font-bold"><i class="fa-solid fa-arrow-up mr-1"></i> 12%
+                            vs last hour</p>
+                    </div>
+                    <div class="glass p-5 rounded-2xl border-b-4 border-purple-500">
+                        <p class="text-slate-500 text-xs font-bold uppercase mb-1">Live Events</p>
+                        <h3 class="text-3xl font-bold text-slate-800">3</h3>
+                        <p class="text-xs text-slate-400 mt-2">Hackathon ending in 2h</p>
+                    </div>
+                    <div class="glass p-5 rounded-2xl border-b-4 border-amber-500">
+                        <p class="text-slate-500 text-xs font-bold uppercase mb-1">Pending Judgments</p>
+                        <h3 class="text-3xl font-bold text-slate-800">42</h3>
+                        <p class="text-xs text-amber-500 mt-2 font-bold">Needs attention</p>
+                    </div>
+                    <div class="glass p-5 rounded-2xl border-b-4 border-emerald-500">
+                        <p class="text-slate-500 text-xs font-bold uppercase mb-1">Avg Score</p>
+                        <h3 class="text-3xl font-bold text-slate-800">8.4</h3>
+                        <p class="text-xs text-slate-400 mt-2">Out of 10.0</p>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="grid lg:grid-cols-3 gap-6">
+
+                    <!-- Left: Registration Spikes Chart -->
+                    <div class="lg:col-span-2 glass p-6 rounded-2xl">
+                        <h3 class="font-bold text-slate-800 mb-6">Live Registration Traffic</h3>
+                        <div class="h-64 aspect-video w-full">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right: Feed -->
+                    <div class="glass p-6 rounded-2xl flex flex-col text-sm">
+                        <h3 class="font-bold text-slate-800 mb-4">Event Status Feed</h3>
+                        <div class="space-y-4 overflow-y-auto max-h-[300px] pr-2">
+                            <!-- Item -->
+                            <div class="flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 flex-shrink-0">
+                                    <i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <p class="text-slate-700 font-medium">Team "Alpha" submitted project.</p>
+                                    <span class="text-xs text-slate-400">2 mins ago</span>
+                                </div>
+                            </div>
+                            <!-- Item -->
+                            <div class="flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 flex-shrink-0">
+                                    <i class="fa-solid fa-triangle-exclamation"></i></div>
+                                <div>
+                                    <p class="text-slate-700 font-medium">Judge count low for "Design Sprint".</p>
+                                    <span class="text-xs text-slate-400">15 mins ago</span>
+                                </div>
+                            </div>
+                            <!-- Item -->
+                            <div class="flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 flex-shrink-0">
+                                    <i class="fa-solid fa-user-plus"></i></div>
+                                <div>
+                                    <p class="text-slate-700 font-medium">New Evaluator Registration.</p>
+                                    <span class="text-xs text-slate-400">22 mins ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Action Table -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800">Recent Registrations</h3>
+                        <button class="text-xs text-ug-secondary font-bold hover:underline">View All</button>
+                    </div>
+                    <table class="w-full text-left">
+                        <thead class="bg-indigo-50/50 text-slate-500 text-xs uppercase font-bold">
+                            <tr>
+                                <th class="px-6 py-4">Participant</th>
+                                <th class="px-6 py-4">Event</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    <img src="https://i.pravatar.cc/100?img=8" class="w-8 h-8 rounded-full">
+                                    <span class="font-medium text-slate-700">James Wilson</span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">Hackathon 2024</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded text-xs font-bold">Approved</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-slate-400 hover:text-ug-secondary mx-1"><i
+                                            class="fa-solid fa-pen"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition-colors">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-500">
+                                        KP</div>
+                                    <span class="font-medium text-slate-700">Karen Page</span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">Design Sprint</td>
+                                <td class="px-6 py-4"><span
+                                        class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-xs font-bold">Pending</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-slate-400 hover:text-emerald-500 mx-1"><i
+                                            class="fa-solid fa-check"></i></button>
+                                    <button class="text-slate-400 hover:text-red-500 mx-1"><i
+                                            class="fa-solid fa-xmark"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+            <div class="h-10"></div>
+        </div>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('trafficChart').getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(6, 182, 212, 0.5)'); // Cyan
+        gradient.addColorStop(1, 'rgba(6, 182, 212, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
+                datasets: [{
+                    label: 'Registrations',
+                    data: [12, 19, 33, 52, 45, 80],
+                    borderColor: '#06B6D4',
+                    backgroundColor: gradient,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: 'rgba(0,0,0,0.05)' }, beginAtZero: true },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

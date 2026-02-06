@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - UniGuild</title>
+
+    <!-- Shared Head Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        ug: {
+                            primary: '#6366F1',
+                            secondary: '#06B6D4',
+                            accent: '#10B981',
+                            dark: '#0F172A',
+                            darker: '#020617', // For Auth Background
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            color: #E2E8F0;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-glass:focus {
+            border-color: #6366F1;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+            outline: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+    </style>
+</head>
+
+<body class="h-screen w-full overflow-hidden flex">
+
+    <!-- Left Side: Visuals -->
+    <div class="hidden lg:flex w-1/2 relative bg-ug-darker items-center justify-center overflow-hidden">
+        <!-- Glowing Orbs -->
+        <div class="orb w-96 h-96 bg-ug-primary top-0 left-0 -translate-x-1/2 -translate-y-1/2 animate-blob"></div>
+        <div
+            class="orb w-80 h-80 bg-ug-secondary bottom-0 right-0 translate-x-1/2 translate-y-1/2 animate-blob animation-delay-2000">
+        </div>
+
+        <div class="relative z-10 p-12 text-center">
+            <div class="mb-8 flex justify-center">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-ug-primary to-ug-secondary rounded-2xl flex items-center justify-center text-white shadow-2xl animate-float">
+                    <i class="fa-solid fa-rocket text-4xl"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl font-bold text-white mb-6">Welcome Back</h1>
+            <p class="text-xl text-slate-400 max-w-md mx-auto">
+                Continue your journey in the UniGuild metaverse. Your quests wait for no one.
+            </p>
+        </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="w-full lg:w-1/2 bg-ug-darker relative flex items-center justify-center p-6">
+        <!-- Mobile Background Orbs -->
+        <div class="orb lg:hidden w-64 h-64 bg-ug-primary top-10 right-10 opacity-30"></div>
+
+        <div class="w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl relative z-10">
+            <div class="text-center mb-8 lg:hidden">
+                <div class="inline-block p-3 bg-gradient-to-br from-ug-primary to-ug-secondary rounded-xl mb-4">
+                    <i class="fa-solid fa-rocket text-white text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white">UniGuild Login</h2>
+            </div>
+
+            <div class="text-center mb-8 hidden lg:block">
+                <h2 class="text-3xl font-bold text-white">Sign In</h2>
+                <p class="text-slate-400 mt-2">Access your dashboard</p>
+            </div>
+
+            <form action="student-dashboard.html" method="GET" onsubmit="handleLogin(event)">
+                <!-- Email -->
+                <div class="mb-5">
+                    <label class="block text-sm font-medium text-slate-400 mb-2">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-envelope text-slate-500"></i>
+                        </div>
+                        <input type="email" class="input-glass w-full pl-10 pr-4 py-3 rounded-xl"
+                            placeholder="you@university.edu" value="student@uniguild.com">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-sm font-medium text-slate-400">Password</label>
+                        <a href="#" class="text-xs text-ug-secondary hover:text-cyan-400">Forgot password?</a>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-slate-500"></i>
+                        </div>
+                        <input type="password" class="input-glass w-full pl-10 pr-4 py-3 rounded-xl"
+                            placeholder="••••••••" value="password123">
+                    </div>
+                </div>
+
+                <!-- Action -->
+                <button type="submit"
+                    class="w-full bg-ug-primary hover:bg-indigo-600 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-0.5 transform">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-8 text-center text-sm text-slate-400">
+                Don't have an account? <a href="register.html"
+                    class="text-ug-secondary font-medium hover:text-cyan-400">Create one</a>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-700">
+                <p class="text-xs text-center text-slate-500 mb-4">Or continue with</p>
+                <div class="flex gap-4 justify-center">
+                    <button
+                        class="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i class="fa-brands fa-google text-white"></i>
+                    </button>
+                    <button
+                        class="w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i class="fa-brands fa-github text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            // Simple mockup routing based on local values or just default to student
+            // For demo purposes, we'll check the email to route to different dashboards
+            const email = e.target.querySelector('input[type="email"]').value;
+
+            let target = 'student-dashboard.html';
+            if (email.includes('coordinator')) target = 'coordinator-dashboard.html';
+            if (email.includes('evaluator')) target = 'evaluator-dashboard.html';
+            if (email.includes('admin')) target = 'super-admin-dashboard.html';
+
+            window.location.href = target;
+        }
+    </script>
+</body>
+
+</html>

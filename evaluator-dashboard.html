@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluator Dashboard - UniGuild</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { ug: { primary: '#6366F1', secondary: '#06B6D4', accent: '#10B981', base: '#F1F5F9' } } } } }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #475569;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden bg-slate-50">
+
+    <!-- Sidebar (Evaluator Variant - Emerald Theme) -->
+    <aside class="w-[280px] sidebar-glass flex flex-col h-full z-20 hidden md:flex">
+        <div class="p-6">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-ug-accent to-emerald-600 rounded-lg flex items-center justify-center text-white">
+                    <i class="fa-solid fa-rocket text-sm"></i></div>
+                <span class="text-xl font-bold text-slate-800">UniGuild</span>
+            </a>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase px-4 mb-2">Evaluator Portal</div>
+            <a href="evaluator-dashboard.html"
+                class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-clipboard-check w-5"></i><span>Overview</span></a>
+            <a href="evaluator-assigned-events.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-tasks w-5"></i><span>Assigned Events</span></a>
+            <a href="evaluator-history.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-clock-rotate-left w-5"></i><span>History</span></a>
+            <a href="evaluator-settings.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600"><i
+                    class="fa-solid fa-cog w-5"></i><span>Settings</span></a>
+        </nav>
+        <div class="p-4 border-t border-slate-200">
+            <a href="login.html"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-colors font-medium"><i
+                    class="fa-solid fa-arrow-right-from-bracket w-5"></i><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <header
+            class="h-16 glass z-10 flex items-center justify-between px-6 sticky top-0 md:mx-6 md:mt-4 md:rounded-2xl shadow-sm">
+            <button class="md:hidden text-slate-600"><i class="fa-solid fa-bars"></i></button>
+            <div
+                class="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-1.5 w-96 border border-slate-200 focus-within:border-ug-accent transition-all">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-sm"></i>
+                <input type="text" placeholder="Search submissions..."
+                    class="bg-transparent border-none outline-none text-sm w-full text-slate-600">
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i
+                        class="fa-solid fa-bell"></i></button>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button class="flex items-center space-x-2 text-slate-700 font-semibold"><img
+                        src="https://i.pravatar.cc/100?img=60" class="w-8 h-8 rounded-full"><span>Prof.
+                        Turing</span></button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <h1 class="text-2xl font-bold text-slate-800">Evaluator Overview</h1>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-ug-accent relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-ug-accent opacity-20"><i
+                                class="fa-solid fa-clipboard-list text-6xl"></i></div>
+                        <p class="text-slate-500 text-sm font-bold uppercase">Pending Reviews</p>
+                        <h3 class="text-4xl font-bold text-slate-800 mt-2">12</h3>
+                        <p class="text-xs text-slate-400 mt-1">3 High Priority</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-ug-secondary relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-ug-secondary opacity-20"><i
+                                class="fa-solid fa-calendar-check text-6xl"></i></div>
+                        <p class="text-slate-500 text-sm font-bold uppercase">Completed</p>
+                        <h3 class="text-4xl font-bold text-slate-800 mt-2">45</h3>
+                        <p class="text-xs text-slate-400 mt-1">This Month</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-purple-500 relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-purple-500 opacity-20"><i
+                                class="fa-solid fa-star text-6xl"></i></div>
+                        <p class="text-slate-500 text-sm font-bold uppercase">Average Activity</p>
+                        <h3 class="text-4xl font-bold text-slate-800 mt-2">9.2</h3>
+                        <p class="text-xs text-slate-400 mt-1">Consistency Score</p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+
+                    <!-- Pending Tasks List -->
+                    <div class="lg:col-span-2 glass p-6 rounded-2xl">
+                        <h3 class="font-bold text-slate-800 mb-6">Pending Submissions</h3>
+                        <div class="space-y-4">
+                            <!-- Task 1 -->
+                            <div
+                                class="flex items-center gap-4 p-4 bg-white border border-slate-100 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-lg">
+                                    AI</div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-slate-700">Project: Neural Network Optimizer</h4>
+                                    <p class="text-xs text-slate-500">Event: Hackathon 2024 • Team: Binary Bandits</p>
+                                </div>
+                                <div class="text-right">
+                                    <span
+                                        class="block text-xs font-bold text-ug-accent bg-emerald-50 px-2 py-1 rounded mb-1">Due
+                                        Today</span>
+                                    <button class="text-sm font-bold text-ug-primary hover:underline">Review
+                                        Now</button>
+                                </div>
+                            </div>
+                            <!-- Task 2 -->
+                            <div
+                                class="flex items-center gap-4 p-4 bg-white border border-slate-100 rounded-xl hover:shadow-md transition-shadow cursor-pointer">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-lg">
+                                    UX</div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-slate-700">Project: Campus Map Redesign</h4>
+                                    <p class="text-xs text-slate-500">Event: Design Sprint • Team: Pixel Perfect</p>
+                                </div>
+                                <div class="text-right">
+                                    <span
+                                        class="block text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded mb-1">Due
+                                        Tomorrow</span>
+                                    <button class="text-sm font-bold text-ug-primary hover:underline">Review
+                                        Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guidelines -->
+                    <div class="glass p-6 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+                        <h3 class="font-bold text-lg mb-4">Evaluation Guidelines</h3>
+                        <ul class="space-y-3 text-sm opacity-90">
+                            <li class="flex gap-3"><i class="fa-solid fa-check-circle mt-1"></i> Check for code
+                                originality and proper documentation.</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check-circle mt-1"></i> Assess the innovation
+                                and real-world impact.</li>
+                            <li class="flex gap-3"><i class="fa-solid fa-check-circle mt-1"></i> Verify all requirements
+                                from the rubric are met.</li>
+                        </ul>
+                        <button
+                            class="w-full mt-6 py-2 bg-white/20 backdrop-blur-sm rounded-lg font-bold hover:bg-white/30 transition-colors">Download
+                            Rubric PDF</button>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="h-10"></div>
+        </div>
+    </main>
+</body>
+
+</html>

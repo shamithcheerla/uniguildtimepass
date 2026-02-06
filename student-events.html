@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Events - UniGuild</title>
+
+    <!-- Shared Head Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        ug: {
+                            primary: '#6366F1',
+                            secondary: '#06B6D4',
+                            accent: '#10B981',
+                            base: '#F1F5F9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #475569;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden bg-slate-50">
+
+    <!-- Sidebar (Reused) -->
+    <aside class="w-[280px] sidebar-glass flex flex-col h-full z-20 hidden md:flex">
+        <div class="p-6">
+            <a href="index.html" class="flex items-center space-x-3">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-ug-primary to-ug-secondary rounded-lg flex items-center justify-center text-white">
+                    <i class="fa-solid fa-rocket text-sm"></i>
+                </div>
+                <span class="text-xl font-bold text-slate-800">UniGuild</span>
+            </a>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 overflow-y-auto py-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase px-4 mb-2">Student Center</div>
+            <a href="student-dashboard.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-house w-5"></i><span>My Guild</span>
+            </a>
+            <a href="student-events.html"
+                class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-trophy w-5"></i><span>Arena Events</span>
+            </a>
+            <!-- Links truncated for brevity as per instructions, assuming full nav in real file -->
+            <a href="student-quests.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-scroll w-5"></i><span>My Quests</span>
+            </a>
+            <a href="student-skill-hub.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-bullseye w-5"></i><span>Skill Hub</span>
+            </a>
+            <a href="student-leaderboard.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-chart-line w-5"></i><span>Leaderboard</span>
+            </a>
+            <a href="student-trophies.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-award w-5"></i><span>Trophies</span>
+            </a>
+            <a href="student-profile.html"
+                class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-600">
+                <i class="fa-solid fa-id-card w-5"></i><span>Profile</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200">
+            <a href="login.html"
+                class="flex items-center space-x-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-colors font-medium">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5"></i><span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        <!-- Topbar (Reused) -->
+        <header
+            class="h-16 glass z-10 flex items-center justify-between px-6 sticky top-0 md:mx-6 md:mt-4 md:rounded-2xl shadow-sm">
+            <button class="md:hidden text-slate-600"><i class="fa-solid fa-bars"></i></button>
+            <div
+                class="hidden md:flex items-center bg-slate-100 rounded-lg px-3 py-1.5 w-96 border border-slate-200 focus-within:border-ug-primary transition-all">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-sm"></i>
+                <input type="text" placeholder="Search events..."
+                    class="bg-transparent border-none outline-none text-sm w-full text-slate-600">
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i
+                        class="fa-solid fa-bell"></i></button>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button class="flex items-center space-x-2 text-slate-700 font-semibold"><img
+                        src="https://i.pravatar.cc/100?img=12" class="w-8 h-8 rounded-full"><span>Alex</span></button>
+            </div>
+        </header>
+
+        <!-- Events Content -->
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <div class="max-w-7xl mx-auto space-y-8">
+
+                <!-- Hero Banner -->
+                <div class="relative rounded-3xl overflow-hidden h-64 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80"
+                        class="w-full h-full object-cover">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-ug-primary/90 to-transparent flex items-center p-12">
+                        <div class="max-w-xl">
+                            <span
+                                class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm text-white rounded-full text-xs font-bold mb-4">FEATURED
+                                EVENT</span>
+                            <h1 class="text-4xl font-bold text-white mb-4">Inter-University Code-Off 2024</h1>
+                            <p class="text-indigo-100 mb-6">Join 500+ developers in the ultimate coding showdown. Grand
+                                prize: Internship at Google.</p>
+                            <button
+                                class="px-6 py-3 bg-white text-ug-primary font-bold rounded-xl shadow-lg hover:bg-indigo-50 transition-colors">Register
+                                for Free</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Filters -->
+                <div class="flex flex-wrap gap-2 items-center">
+                    <span class="text-sm font-semibold text-slate-500 mr-2">Filter By:</span>
+                    <button
+                        class="px-4 py-2 bg-ug-primary text-white rounded-full text-sm font-medium shadow-md shadow-indigo-500/20">All
+                        Events</button>
+                    <button
+                        class="px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:border-ug-primary rounded-full text-sm font-medium transition-colors">Hackathons</button>
+                    <button
+                        class="px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:border-ug-primary rounded-full text-sm font-medium transition-colors">Workshops</button>
+                    <button
+                        class="px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:border-ug-primary rounded-full text-sm font-medium transition-colors">Webinars</button>
+                </div>
+
+                <!-- Event Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Card 1 -->
+                    <div class="glass rounded-2xl overflow-hidden hover-lift transition-all group">
+                        <div class="h-40 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-slate-800 shadow-sm">
+                                2 Days Left
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[10px] font-bold uppercase">Hackathon</span>
+                                <span class="text-xs text-slate-400">• Online</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">AI Innovation Challenge</h3>
+                            <p class="text-sm text-slate-500 mb-4 line-clamp-2">Build the next generation of AI tools
+                                using Gemini API. Teams of 2-4.</p>
+
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                                <div class="flex -space-x-2">
+                                    <img src="https://i.pravatar.cc/100?img=3"
+                                        class="w-6 h-6 rounded-full border border-white">
+                                    <img src="https://i.pravatar.cc/100?img=4"
+                                        class="w-6 h-6 rounded-full border border-white">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[9px] text-slate-500 font-bold border border-white">
+                                        +120</div>
+                                </div>
+                                <button
+                                    class="px-4 py-2 bg-ug-primary text-white text-xs font-bold rounded-lg hover:bg-indigo-600 transition-colors">Register</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass rounded-2xl overflow-hidden hover-lift transition-all group">
+                        <div class="h-40 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute top-3 right-3 bg-emerald-100/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-emerald-700 shadow-sm">
+                                Open
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold uppercase">Workshop</span>
+                                <span class="text-xs text-slate-400">• Hybrid</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">Clean Architecture Workshop</h3>
+                            <p class="text-sm text-slate-500 mb-4 line-clamp-2">Master SOLID principles and build
+                                scalable systems.</p>
+
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                                <span class="text-xs text-slate-400">Mar 15, 10:00 AM</span>
+                                <button
+                                    class="px-4 py-2 border border-ug-primary text-ug-primary text-xs font-bold rounded-lg hover:bg-indigo-50 transition-colors">Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass rounded-2xl overflow-hidden hover-lift transition-all group">
+                        <div class="h-40 bg-slate-200 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div
+                                class="absolute top-3 right-3 bg-red-100/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-red-600 shadow-sm">
+                                Closing Soon
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="px-2 py-0.5 bg-amber-50 text-amber-600 rounded text-[10px] font-bold uppercase">Design</span>
+                                <span class="text-xs text-slate-400">• Online</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-800 mb-2">UI/UX Design Sprint</h3>
+                            <p class="text-sm text-slate-500 mb-4 line-clamp-2">Redesign a popular app in 48 hours.</p>
+
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                                <div class="flex -space-x-2">
+                                    <img src="https://i.pravatar.cc/100?img=6"
+                                        class="w-6 h-6 rounded-full border border-white">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[9px] text-slate-500 font-bold border border-white">
+                                        +40</div>
+                                </div>
+                                <button
+                                    class="px-4 py-2 bg-ug-primary text-white text-xs font-bold rounded-lg hover:bg-indigo-600 transition-colors">Register</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="h-10"></div>
+        </div>
+    </main>
+</body>
+
+</html>
